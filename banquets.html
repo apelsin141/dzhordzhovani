@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Банкеты и залы — ресторан «Джорджовани», Краснодар</title>
+  <meta name="description" content="Двухуровневый ресторан для свадеб, юбилеев и корпоративов в Краснодаре. Живая музыка ежедневно с 19:00.">
+  <meta name="theme-color" content="#141414" id="meta-theme-color">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dzh-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Джорджовани</a>
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="menu.html" class="nav-link">Меню</a><a href="banquets.html" class="nav-link" aria-current="page">Банкеты и залы</a><a href="order.html" class="nav-link">Заказ и бронь</a><a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему оформления">
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="order.html" class="icon-btn" aria-label="Корзина и оформление заказа">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" hidden>0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="nav-mobile">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация">
+    <a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="banquets.html" aria-current="page">Банкеты и залы</a><a href="order.html">Заказ и бронь</a><a href="contacts.html">Контакты</a>
+    <a href="tel:+79181315500"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +7 918 131-55-00</a>
+  </nav>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Мероприятия и атмосфера</p>
+        <h1 class="page-title">Банкеты и залы</h1>
+        <p class="section-lead">Двухуровневый ресторан для семейных ужинов, свадеб, юбилеев и корпоративных вечеров на улице Уральской, 104.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="banquet-visual reveal">
+          <img src="img/hall.jpg" alt="Вечерний зал ресторана" width="1400" height="933" loading="eager" decoding="async">
+        </div>
+
+        <div class="banquet-grid">
+          <div class="reveal">
+            <h2 class="section-heading">Пространство для вашего вечера</h2>
+            <p class="section-lead">Интерьер сочетает современную сдержанность и грузинские детали. Команда поможет подобрать рассадку, составить банкетное меню и организовать музыкальную программу.</p>
+            <div class="hero-actions" style="margin-top: 32px;">
+              <a href="order.html#booking" class="btn-primary">Забронировать дату</a>
+              <a href="tel:+79181315500" class="btn-secondary"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +7 918 131-55-00</a>
+            </div>
+          </div>
+          <ul class="spec-list spec-list--light reveal reveal-delay-1">
+            <li class="spec-item">
+              <span class="spec-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg> Залы</span>
+              <span class="spec-value">Основной зал со сценой и баром, второй этаж с видом на сцену и улицу, а также более уединённый зал первого этажа.</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Форматы</span>
+              <span class="spec-value">Свадьбы, юбилеи, дни рождения и корпоративные ужины. Вместимость и условия банкетного меню уточняйте по телефону.</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Программа</span>
+              <span class="spec-value">Живая музыка ежедневно с 19:00 и танцпол.</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg> Сервис</span>
+              <span class="spec-value">Бесплатная парковка рядом с ТРЦ &laquo;СБС&raquo;, Wi-Fi, собственная доставка блюд по Краснодару.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="menu-header reveal">
+          <div>
+            <p class="eyebrow">Галерея</p>
+            <h2 class="section-heading">Подача и настроение</h2>
+          </div>
+          <a href="https://vk.ru/georgovani" target="_blank" rel="noopener noreferrer" class="link-editorial">Больше фото во ВКонтакте <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </div>
+        <div class="photo-pair">
+          <figure class="reveal">
+            <div class="dish-frame">
+              <img src="img/khachapuri.jpg" alt="Свежий хачапури" width="1200" height="691" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Грузинская выпечка и закуски в стол для больших компаний</figcaption>
+          </figure>
+          <figure class="reveal reveal-delay-1">
+            <div class="dish-frame">
+              <img src="img/hero.jpg" alt="Вечернее освещение зала" width="1600" height="1067" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Вечерняя посадка, тёплый свет и неспешное застолье</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Джорджовани</span> &middot; Краснодар, ул. Уральская, 104
+      </div>
+      <div class="footer-links">
+        <a href="menu.html">Меню</a>
+        <a href="banquets.html">Банкеты</a>
+        <a href="order.html">Заказ и бронь</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="tel:+79181315500">+7 918 131-55-00</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

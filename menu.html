@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню — ресторан «Джорджовани», Краснодар</title>
+  <meta name="description" content="Меню ресторана «Джорджовани»: хачапури, хинкали, горячие блюда, мангал и десерты. Добавление в корзину для самовывоза и доставки.">
+  <meta name="theme-color" content="#141414" id="meta-theme-color">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dzh-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Джорджовани</a>
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="menu.html" class="nav-link" aria-current="page">Меню</a><a href="banquets.html" class="nav-link">Банкеты и залы</a><a href="order.html" class="nav-link">Заказ и бронь</a><a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему оформления">
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="order.html" class="icon-btn" aria-label="Корзина и оформление заказа">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" hidden>0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="nav-mobile">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация">
+    <a href="index.html">Главная</a><a href="menu.html" aria-current="page">Меню</a><a href="banquets.html">Банкеты и залы</a><a href="order.html">Заказ и бронь</a><a href="contacts.html">Контакты</a>
+    <a href="tel:+79181315500"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +7 918 131-55-00</a>
+  </nav>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg> Грузинская и кавказская кухня</p>
+        <h1 class="page-title">Меню</h1>
+        <p class="section-lead">40 избранных блюд. Добавляйте позиции в корзину для самовывоза или доставки — итоговая заявка формируется на странице <a href="order.html" class="link-editorial">Заказ и бронь</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" data-tabs-scope>
+      <div class="container">
+        <div class="tabs-wrap">
+          <div class="tabs-list" role="tablist" aria-label="Разделы меню" data-tab-list>
+            <button type="button" class="tab-btn" role="tab" id="tab-starters" data-hash="starters" aria-selected="true" aria-controls="panel-starters">Закуски и салаты</button><button type="button" class="tab-btn" role="tab" id="tab-dough" data-hash="dough" aria-selected="false" aria-controls="panel-dough">Выпечка и хинкали</button><button type="button" class="tab-btn" role="tab" id="tab-hot" data-hash="hot" aria-selected="false" aria-controls="panel-hot">Супы и горячее</button><button type="button" class="tab-btn" role="tab" id="tab-grill" data-hash="grill" aria-selected="false" aria-controls="panel-grill">Мангал и десерты</button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="tab-panel is-active" id="panel-starters" role="tabpanel" aria-labelledby="tab-starters">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Ассорти пхали</div>
+                <p class="menu-item-desc">Грецкий орех, овощи, свёкла, чеснок, аджика, хмели-сунели</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">440 &#8381;</span>
+                  <span class="menu-item-weight">190 г</span>
+                </div>
+                <div data-dish-control data-id="phali" data-name="Ассорти пхали" data-price="440" data-weight="190 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Сациви с курицей</div>
+                <p class="menu-item-desc">Филе курицы в ореховом соусе баже со специями, шафраном и кориандром</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">360 &#8381;</span>
+                  <span class="menu-item-weight">230 г</span>
+                </div>
+                <div data-dish-control data-id="satsivi" data-name="Сациви с курицей" data-price="360" data-weight="230 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Рулетики из баклажанов с ореховой начинкой</div>
+                <p class="menu-item-desc">Баклажан, грецкий орех, чеснок</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">360 &#8381;</span>
+                  <span class="menu-item-weight">150 г</span>
+                </div>
+                <div data-dish-control data-id="ruletiki-oreh" data-name="Рулетики из баклажанов с ореховой начинкой" data-price="360" data-weight="150 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Ассорти кавказских сыров</div>
+                <p class="menu-item-desc">Имеретинский сыр, сулугуни, чечил, виноград, грецкий орех</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">480 &#8381;</span>
+                  <span class="menu-item-weight">215 г</span>
+                </div>
+                <div data-dish-control data-id="syr-assorti" data-name="Ассорти кавказских сыров" data-price="480" data-weight="215 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Томаты дядюшки Ладо</div>
+                <p class="menu-item-desc">Томаты, кинза, базилик, красный лук, сванская соль, хмели-сунели, сыр</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">320 &#8381;</span>
+                  <span class="menu-item-weight">210 г</span>
+                </div>
+                <div data-dish-control data-id="tomaty-lado" data-name="Томаты дядюшки Ладо" data-price="320" data-weight="210 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Салат с ростбифом по рецепту дядюшки Сулы</div>
+                <p class="menu-item-desc">Ростбиф в специях, баклажан, томаты, руккола, шпинат, вяленые томаты, соус из ткемали</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">620 &#8381;</span>
+                  <span class="menu-item-weight">270 г</span>
+                </div>
+                <div data-dish-control data-id="salat-sula" data-name="Салат с ростбифом по рецепту дядюшки Сулы" data-price="620" data-weight="270 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Красное лобио</div>
+                <p class="menu-item-desc">Красная фасоль с пряностями, кондари, кинзой и аджикой; подаётся с мчади</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">295 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="lobio" data-name="Красное лобио" data-price="295" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Аджапсандал</div>
+                <p class="menu-item-desc">Баклажаны, болгарский перец, томаты, лук, хмели-сунели, острый перец</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">295 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="adzhaksandal" data-name="Аджапсандал" data-price="295" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Жареный сулугуни с вареньем из инжира</div>
+                <p class="menu-item-desc">Горячий сыр сулугуни с инжирным вареньем</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">370 &#8381;</span>
+                  <span class="menu-item-weight">190 г</span>
+                </div>
+                <div data-dish-control data-id="suluguni-inzhir" data-name="Жареный сулугуни с вареньем из инжира" data-price="370" data-weight="190 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Толма</div>
+                <p class="menu-item-desc">Виноградные листья с начинкой из говядины, свинины и риса; подаётся с мацони</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">430 &#8381;</span>
+                  <span class="menu-item-weight">250 г</span>
+                </div>
+                <div data-dish-control data-id="tolma" data-name="Толма" data-price="430" data-weight="250 г"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-panel" id="panel-dough" role="tabpanel" aria-labelledby="tab-dough" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Аджарский хачапури</div>
+                <p class="menu-item-desc">Лодочка из теста с сыром сулугуни и яйцом</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">420 &#8381;</span>
+                  <span class="menu-item-weight">300 г</span>
+                </div>
+                <div data-dish-control data-id="hach-adzh" data-name="Аджарский хачапури" data-price="420" data-weight="300 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хачапури Имерули</div>
+                <p class="menu-item-desc">Закрытый хачапури с сулугуни и имеретинским сыром</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">480 &#8381;</span>
+                  <span class="menu-item-weight">340 г</span>
+                </div>
+                <div data-dish-control data-id="hach-imer" data-name="Хачапури Имерули" data-price="480" data-weight="340 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хачапури Мегрули</div>
+                <p class="menu-item-desc">Сырная начинка внутри и запечённый сыр сверху</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">490 &#8381;</span>
+                  <span class="menu-item-weight">420 г</span>
+                </div>
+                <div data-dish-control data-id="hach-megr" data-name="Хачапури Мегрули" data-price="490" data-weight="420 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хачапури на мангале</div>
+                <p class="menu-item-desc">Сырный хачапури, запечённый на углях</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">410 &#8381;</span>
+                  <span class="menu-item-weight">300 г</span>
+                </div>
+                <div data-dish-control data-id="hach-mangal" data-name="Хачапури на мангале" data-price="410" data-weight="300 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Кубдари</div>
+                <p class="menu-item-desc">Сванский пирог с рубленой свининой, говядиной, кинзой и аджикой</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">470 &#8381;</span>
+                  <span class="menu-item-weight">450 г</span>
+                </div>
+                <div data-dish-control data-id="kubdari" data-name="Кубдари" data-price="470" data-weight="450 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Пеновани с сыром и шпинатом</div>
+                <p class="menu-item-desc">Слоёное тесто, сыр и свежая зелень</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">490 &#8381;</span>
+                  <span class="menu-item-weight">400 г</span>
+                </div>
+                <div data-dish-control data-id="penovani" data-name="Пеновани с сыром и шпинатом" data-price="490" data-weight="400 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хинкали баранина-говядина</div>
+                <p class="menu-item-desc">С кинзой, тимьяном и смесью специй (цена за 1 шт.)</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">90 &#8381;</span>
+                  <span class="menu-item-weight">90 г</span>
+                </div>
+                <div data-dish-control data-id="hink-bg" data-name="Хинкали баранина-говядина" data-price="90" data-weight="90 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хинкали свино-говяжьи</div>
+                <p class="menu-item-desc">С кинзой, хмели-сунели, кориандром и аджикой (цена за 1 шт.)</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">90 &#8381;</span>
+                  <span class="menu-item-weight">90 г</span>
+                </div>
+                <div data-dish-control data-id="hink-sg" data-name="Хинкали свино-говяжьи" data-price="90" data-weight="90 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Хинкали с сыром</div>
+                <p class="menu-item-desc">Сулугуни, сливки, зелень (цена за 1 шт.)</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">95 &#8381;</span>
+                  <span class="menu-item-weight">90 г</span>
+                </div>
+                <div data-dish-control data-id="hink-syr" data-name="Хинкали с сыром" data-price="95" data-weight="90 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Мини-хинкали с курицей и белыми грибами</div>
+                <p class="menu-item-desc">Подаются в сливочном соусе</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">390 &#8381;</span>
+                  <span class="menu-item-weight">250 г</span>
+                </div>
+                <div data-dish-control data-id="mini-hink-grib" data-name="Мини-хинкали с курицей и белыми грибами" data-price="390" data-weight="250 г"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-panel" id="panel-hot" role="tabpanel" aria-labelledby="tab-hot" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Харчо</div>
+                <p class="menu-item-desc">Говядина, рис, томаты, кинза, аджика, уцхо-сунели, ткемали</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">370 &#8381;</span>
+                  <span class="menu-item-weight">300 г</span>
+                </div>
+                <div data-dish-control data-id="harcho" data-name="Харчо" data-price="370" data-weight="300 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Чихиртма</div>
+                <p class="menu-item-desc">Куриный бульон с желтком, кинзой, мятой и винным уксусом</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">320 &#8381;</span>
+                  <span class="menu-item-weight">390 г</span>
+                </div>
+                <div data-dish-control data-id="chihirtma" data-name="Чихиртма" data-price="320" data-weight="390 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Шурпа из голени барашка</div>
+                <p class="menu-item-desc">Баранина, картофель, морковь, болгарский перец, специи, чеснок</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">720 &#8381;</span>
+                  <span class="menu-item-weight">450 г</span>
+                </div>
+                <div data-dish-control data-id="shurpa" data-name="Шурпа из голени барашка" data-price="720" data-weight="450 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Остри</div>
+                <p class="menu-item-desc">Томлёная говядина с томатами, луком, чесноком и зеленью</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">520 &#8381;</span>
+                  <span class="menu-item-weight">320 г</span>
+                </div>
+                <div data-dish-control data-id="ostri" data-name="Остри" data-price="520" data-weight="320 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Оджахури с телятиной</div>
+                <p class="menu-item-desc">Телятина, жареный картофель, томаты, сванская соль, хмели-сунели</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">520 &#8381;</span>
+                  <span class="menu-item-weight">300 г</span>
+                </div>
+                <div data-dish-control data-id="odzhahuri" data-name="Оджахури с телятиной" data-price="520" data-weight="300 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Чашушули</div>
+                <p class="menu-item-desc">Говядина, болгарский перец, томаты, чеснок, кориандр</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">520 &#8381;</span>
+                  <span class="menu-item-weight">320 г</span>
+                </div>
+                <div data-dish-control data-id="chashushuli" data-name="Чашушули" data-price="520" data-weight="320 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Чанахи</div>
+                <p class="menu-item-desc">Баранина с баклажанами, картофелем, томатами и морковью</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">620 &#8381;</span>
+                  <span class="menu-item-weight">350 г</span>
+                </div>
+                <div data-dish-control data-id="chanahi" data-name="Чанахи" data-price="620" data-weight="350 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Чкмерули</div>
+                <p class="menu-item-desc">Куриное бедро в сливочно-чесночном соусе</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">520 &#8381;</span>
+                  <span class="menu-item-weight">280 г</span>
+                </div>
+                <div data-dish-control data-id="chkmeruli" data-name="Чкмерули" data-price="520" data-weight="280 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Цыплёнок Табака</div>
+                <p class="menu-item-desc">Цыплёнок корнишон с чесноком, аджикой и тимьяном</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">880 &#8381;</span>
+                  <span class="menu-item-weight">450 г</span>
+                </div>
+                <div data-dish-control data-id="tabaka" data-name="Цыплёнок Табака" data-price="880" data-weight="450 г"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-panel" id="panel-grill" role="tabpanel" aria-labelledby="tab-grill" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Каре ягнёнка</div>
+                <p class="menu-item-desc">Подаётся на лаваше с зеленью и луком</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">1 340 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="kare" data-name="Каре ягнёнка" data-price="1340" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Мякоть барашка</div>
+                <p class="menu-item-desc">Шашлык на углях, подаётся с лавашом и луком</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">980 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="barashka" data-name="Мякоть барашка" data-price="980" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Свиная шея</div>
+                <p class="menu-item-desc">Подаётся на лаваше с зеленью и луком</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">620 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="sheya" data-name="Свиная шея" data-price="620" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Люля-кебаб из телятины и свинины</div>
+                <p class="menu-item-desc">Фарш с зеленью и специями</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">450 &#8381;</span>
+                  <span class="menu-item-weight">180 г</span>
+                </div>
+                <div data-dish-control data-id="lyulya" data-name="Люля-кебаб из телятины и свинины" data-price="450" data-weight="180 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Форель радужная на мангале</div>
+                <p class="menu-item-desc">Подаётся на тонком лаваше</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">680 &#8381;</span>
+                  <span class="menu-item-weight">350 г</span>
+                </div>
+                <div data-dish-control data-id="forel" data-name="Форель радужная на мангале" data-price="680" data-weight="350 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Ассорти шашлыка</div>
+                <p class="menu-item-desc">Свиная шея, баранина, куриное филе, люля-кебаб из говядины</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">2 400 &#8381;</span>
+                  <span class="menu-item-weight">1 кг</span>
+                </div>
+                <div data-dish-control data-id="assorti-shash" data-name="Ассорти шашлыка" data-price="2400" data-weight="1 кг"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Ассорти шашлыка в слоёном тесте</div>
+                <p class="menu-item-desc">Свиные рёбра, куриные крылья, баранина, свиная шея, люля, овощи на гриле</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">3 400 &#8381;</span>
+                  <span class="menu-item-weight">1 кг</span>
+                </div>
+                <div data-dish-control data-id="assorti-testo" data-name="Ассорти шашлыка в слоёном тесте" data-price="3400" data-weight="1 кг"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Свиная шея на сабле</div>
+                <p class="menu-item-desc">Подача на компанию: мясо, рёбра, крылья, овощи на мангале, лаваш, соусы</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">4 800 &#8381;</span>
+                  <span class="menu-item-weight">3 кг</span>
+                </div>
+                <div data-dish-control data-id="sablya" data-name="Свиная шея на сабле" data-price="4800" data-weight="3 кг"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Пахлава</div>
+                <p class="menu-item-desc">Слоёное тесто с мёдом и орехами</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">340 &#8381;</span>
+                  <span class="menu-item-weight">150 г</span>
+                </div>
+                <div data-dish-control data-id="pahlava" data-name="Пахлава" data-price="340" data-weight="150 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Тыквенный чизкейк тётушки Нино</div>
+                <p class="menu-item-desc">С малиновым соусом и мятой</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">360 &#8381;</span>
+                  <span class="menu-item-weight">200 г</span>
+                </div>
+                <div data-dish-control data-id="cheesecake-nino" data-name="Тыквенный чизкейк тётушки Нино" data-price="360" data-weight="200 г"></div>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Мини-хинкали с вишней</div>
+                <p class="menu-item-desc">Тонкое тесто с вишней и сливочным соусом</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price-block">
+                  <span class="menu-item-price">360 &#8381;</span>
+                  <span class="menu-item-weight">350 г</span>
+                </div>
+                <div data-dish-control data-id="mini-hink-vishnya" data-name="Мини-хинкали с вишней" data-price="360" data-weight="350 г"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <p class="menu-note reveal">Цены приведены по данным открытого каталога доставки (октябрь 2025 г.) и носят справочный характер. Актуальное меню, барную карту и сезонные блюда уточняйте в ресторане или по телефону <a href="tel:+79181315500" class="link-editorial">+7 918 131-55-00</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Джорджовани</span> &middot; Краснодар, ул. Уральская, 104
+      </div>
+      <div class="footer-links">
+        <a href="menu.html">Меню</a>
+        <a href="banquets.html">Банкеты</a>
+        <a href="order.html">Заказ и бронь</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="tel:+79181315500">+7 918 131-55-00</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

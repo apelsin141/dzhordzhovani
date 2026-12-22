@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заказ и бронь — ресторан «Джорджовани», Краснодар</title>
+  <meta name="description" content="Корзина блюд на самовывоз и доставку и формирование заявки на бронь столика в ресторане «Джорджовани».">
+  <meta name="theme-color" content="#141414" id="meta-theme-color">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dzh-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Джорджовани</a>
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="menu.html" class="nav-link">Меню</a><a href="banquets.html" class="nav-link">Банкеты и залы</a><a href="order.html" class="nav-link" aria-current="page">Заказ и бронь</a><a href="contacts.html" class="nav-link">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Переключить тему оформления">
+          <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a href="order.html" class="icon-btn" aria-label="Корзина и оформление заказа">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" hidden>0</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="nav-mobile">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Мобильная навигация">
+    <a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="banquets.html">Банкеты и залы</a><a href="order.html" aria-current="page">Заказ и бронь</a><a href="contacts.html">Контакты</a>
+    <a href="tel:+79181315500"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +7 918 131-55-00</a>
+  </nav>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Заказ и резерв</p>
+        <h1 class="page-title">Корзина и бронь</h1>
+        <p class="section-lead">Сформируйте заказ на самовывоз или доставку, либо подготовьте заявку на бронь столика. Подтверждение происходит по телефону <a href="tel:+79181315500" class="link-editorial">+7 918 131-55-00</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" data-tabs-scope>
+      <div class="container">
+        <div class="tabs-wrap">
+          <div class="tabs-list" role="tablist" aria-label="Режим оформления" data-tab-list>
+            <button type="button" class="tab-btn" role="tab" id="tab-cart" data-hash="cart" aria-selected="true" aria-controls="panel-cart">Заказ блюд</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-booking" data-hash="booking" aria-selected="false" aria-controls="panel-booking">Бронь столика</button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="tab-panel is-active" id="panel-cart" role="tabpanel" aria-labelledby="tab-cart">
+          <div id="cart-view" class="order-layout">
+            <div>
+              <div id="cart-empty" class="cart-empty">
+                <p>В корзине пока нет блюд. Выберите позиции из меню — они сохранятся в этом браузере.</p>
+                <a href="menu.html" class="btn-primary">Перейти в меню</a>
+              </div>
+
+              <div id="cart-filled" hidden>
+                <ul class="cart-list" id="cart-items"></ul>
+                <div class="cart-footer-bar">
+                  <div>
+                    <span class="cart-total-label">Ориентировочно</span>
+                    <div class="cart-total-value" id="cart-total">0 &#8381;</div>
+                  </div>
+                  <button type="button" class="text-btn" id="cart-clear">Очистить корзину</button>
+                </div>
+
+                <div class="form-grid" style="margin-top: 28px;">
+                  <div class="field">
+                    <label>Получение</label>
+                    <div class="radio-row">
+                      <label class="radio-pill"><input type="radio" name="order-mode" value="Самовывоз" checked> Самовывоз</label>
+                      <label class="radio-pill"><input type="radio" name="order-mode" value="Доставка"> Доставка</label>
+                    </div>
+                  </div>
+                  <div class="form-grid form-grid--2">
+                    <div class="field">
+                      <label for="order-name">Имя</label>
+                      <input type="text" id="order-name" placeholder="Как к вам обращаться">
+                    </div>
+                    <div class="field">
+                      <label for="order-phone">Телефон</label>
+                      <input type="tel" id="order-phone" placeholder="+7 900 000-00-00">
+                    </div>
+                  </div>
+                  <div class="field" id="delivery-address-field" hidden>
+                    <label for="order-address">Адрес доставки</label>
+                    <input type="text" id="order-address" placeholder="Улица, дом, квартира / подъезд">
+                  </div>
+                  <div class="field">
+                    <label for="order-comment">Комментарий</label>
+                    <textarea id="order-comment" placeholder="Количество приборов, пожелания к заказу"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="summary-box">
+              <div class="summary-box-title">Текст заказа</div>
+              <pre class="summary-pre" id="order-summary-text"></pre>
+              <div class="summary-actions">
+                <button type="button" class="btn-primary" id="copy-order"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Скопировать заказ</button>
+                <a href="tel:+79181315500" class="btn-secondary"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Позвонить +7 918 131-55-00</a>
+              </div>
+              <p class="honest-note">Онлайн-оплата на сайте не подключена: скопируйте список блюд или продиктуйте его администратору по телефону для подтверждения цен и времени готовности.</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-booking" role="tabpanel" aria-labelledby="tab-booking" hidden>
+          <div class="order-layout">
+            <form class="form-grid" onsubmit="return false;">
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="book-date">Дата</label>
+                  <input type="date" id="book-date">
+                </div>
+                <div class="field">
+                  <label for="book-time">Время</label>
+                  <select id="book-time">
+                    <option value="12:00">12:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                    <option value="18:00">18:00</option>
+                    <option value="19:00" selected>19:00 (живая музыка)</option>
+                    <option value="20:00">20:00 (живая музыка)</option>
+                    <option value="21:00">21:00</option>
+                    <option value="22:00">22:00</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="book-guests">Количество гостей</label>
+                  <select id="book-guests">
+                    <option value="1">1 гость</option>
+                    <option value="2" selected>2 гостя</option>
+                    <option value="3">3 гостя</option>
+                    <option value="4">4 гостя</option>
+                    <option value="5">5 гостей</option>
+                    <option value="6">6 гостей</option>
+                    <option value="8">8 гостей</option>
+                    <option value="10+">10 и более (банкет)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="book-hall">Предпочтение по залу</label>
+                  <select id="book-hall">
+                    <option value="Любой зал">Любой зал</option>
+                    <option value="Основной зал со сценой">Основной зал со сценой</option>
+                    <option value="Второй этаж">Второй этаж</option>
+                    <option value="Камерный зал (1 этаж)">Камерный зал (1 этаж)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="book-name">Имя</label>
+                  <input type="text" id="book-name" placeholder="Ваше имя">
+                </div>
+                <div class="field">
+                  <label for="book-phone">Телефон</label>
+                  <input type="tel" id="book-phone" placeholder="+7 900 000-00-00">
+                </div>
+              </div>
+              <div class="field">
+                <label for="book-note">Пожелания</label>
+                <textarea id="book-note" placeholder="Столик у окна, день рождения, детский стульчик"></textarea>
+              </div>
+            </form>
+
+            <aside class="summary-box">
+              <div class="summary-box-title">Текст заявки</div>
+              <pre class="summary-pre" id="booking-summary-text"></pre>
+              <div class="summary-actions">
+                <button type="button" class="btn-primary" id="copy-booking"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Скопировать заявку</button>
+                <a href="tel:+79181315500" class="btn-secondary"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Позвонить +7 918 131-55-00</a>
+              </div>
+              <p class="honest-note">Заявка не отправляется автоматически — сайт работает статически. Подтвердите наличие свободного столика по телефону у администратора.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Джорджовани</span> &middot; Краснодар, ул. Уральская, 104
+      </div>
+      <div class="footer-links">
+        <a href="menu.html">Меню</a>
+        <a href="banquets.html">Банкеты</a>
+        <a href="order.html">Заказ и бронь</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="tel:+79181315500">+7 918 131-55-00</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
